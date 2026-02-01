@@ -17,10 +17,6 @@ This is a sample project demonstrating how to build an AI agent using Claude Age
 └─────────────────────────────────────────────────────────────────┘
                               ↓
                     Amazon Bedrock (Claude)
-                              ↓
-                    MCP Server (Custom Tools)
-                              ↓
-                    External Data Sources
 ```
 
 ## Project Structure
@@ -32,8 +28,6 @@ This is a sample project demonstrating how to build an AI agent using Claude Age
 │   ├── requirements.txt
 │   └── src/
 │       ├── agent.py             # AgentCore entrypoint
-│       ├── core/                # Core utilities
-│       ├── tools/               # MCP tools
 │       └── prompts/             # System prompts
 ├── infrastructure/              # AWS CDK infrastructure
 │   ├── lib/stacks/
@@ -44,13 +38,6 @@ This is a sample project demonstrating how to build an AI agent using Claude Age
 ```
 
 ## Prerequisites
-
-### Bedrock Model Access
-
-Enable the following models in AWS Console > Amazon Bedrock > Model access:
-
-- Anthropic Claude 4.5 Sonnet
-- Anthropic Claude 4.5 Haiku
 
 ### CDK Bootstrap
 
@@ -140,7 +127,7 @@ agentcore invoke --agent prod_my_agent '{"query": "Hello!"}'
 - [Claude Agent SDK Python](https://github.com/anthropics/claude-agent-sdk-python)
 - [AWS CDK BedrockAgentCore L2](https://constructs.dev/packages/@aws-cdk/aws-bedrock-agentcore-alpha)
 - [AgentCore Starter Toolkit](https://aws.github.io/bedrock-agentcore-starter-toolkit/)
-- [Bedrock Cross-Region Inference](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html)
+- [Global cross-Region inference - Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/global-cross-region-inference.html)
 
 ## License
 

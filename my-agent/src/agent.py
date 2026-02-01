@@ -8,8 +8,6 @@ from pathlib import Path
 from bedrock_agentcore.runtime import BedrockAgentCoreApp
 from claude_agent_sdk import ClaudeAgentOptions, ClaudeSDKClient
 
-from .tools import ALLOWED_TOOLS, tools_server
-
 app = BedrockAgentCoreApp()
 
 # Load system prompt
@@ -29,8 +27,6 @@ async def _invoke_agent(user_query: str) -> dict:
     options = ClaudeAgentOptions(
         model="sonnet",
         system_prompt=SYSTEM_PROMPT,
-        mcp_servers={"my-tools": tools_server},
-        allowed_tools=ALLOWED_TOOLS,
         max_turns=10,
         permission_mode="bypassPermissions",
     )
