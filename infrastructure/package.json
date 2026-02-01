@@ -1,0 +1,20 @@
+{
+  "name": "claude-agent-agentcore-infrastructure",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "cdk": "cdk"
+  },
+  "dependencies": {
+    "@aws-cdk/aws-bedrock-agentcore-alpha": "2.236.0-alpha.0",
+    "aws-cdk-lib": "^2.236.0",
+    "constructs": "^10.4.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "aws-cdk": "2.1104.0",
+    "typescript": "^5.0.0"
+  }
+}

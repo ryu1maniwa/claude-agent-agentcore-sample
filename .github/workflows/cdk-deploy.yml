@@ -1,0 +1,68 @@
+name: CDK Deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "infrastructure/**"
+      - "my-agent/**"
+      - ".github/workflows/cdk-deploy.yml"
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # ARM64 image build setup
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+        with:
+          platforms: linux/arm64
+
+      # Node.js + pnpm setup
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      # Install dependencies and build
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build TypeScript
+        run: pnpm --filter infrastructure build
+
+      # AWS authentication
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_CDK_ROLE_ARN }}
+          aws-region: ap-northeast-1
+
+      # CDK deploy
+      - name: CDK Diff
+        working-directory: infrastructure
+        run: npx cdk diff --all
+
+      - name: CDK Deploy
+        working-directory: infrastructure
+        run: npx cdk deploy --all --require-approval never
